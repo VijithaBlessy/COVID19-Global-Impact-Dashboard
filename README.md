@@ -20,8 +20,25 @@ This project analyzes global COVID-19 data to understand the impact of the pande
 
 ## Dataset
 Source: Our World in Data – COVID-19 dataset.
-
 The analysis uses selected columns for cases, deaths, vaccination, population, and dates.
+
+### Dataset Download
+
+The original COVID-19 dataset is available from Our World in Data.
+
+**Dataset Source:** https://github.com/owid/covid-19-data/tree/master/public/data
+
+Download the `owid-covid-data.csv` file and place it inside the `data/` folder.
+
+The raw and cleaned CSV files are excluded from this GitHub repository because they exceed GitHub's standard file size limit.
+
+### How to Run the Project
+
+1. Clone this repository.
+2. Install dependencies using `pip install -r requirements.txt`.
+3. Download the dataset and place it in the `data/` folder.
+4. Open `notebooks/COVID19_Analysis.ipynb` in Jupyter Notebook.
+5. Run the notebook cells.
 
 ## Key Analysis
 - Daily COVID-19 cases and deaths trends.
