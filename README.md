@@ -104,5 +104,28 @@ COVID19_Global_Impact_Dashboard/
 ## Disclaimer
 COVID-19 figures are based on reported data and may vary due to differences in reporting and data availability. Calculated indicators should be interpreted with these limitations in mind.
 
+## Conclusion
+
+This project explores the global impact of COVID-19 using Python-based data analysis and visualization techniques.
+
+It highlights country-wise cases and deaths, vaccination progress, monthly trends, and differences in reported impact across countries.
+
+The interactive visualizations make the findings easier to explore and understand.
+
+## Learning Outcomes
+
+- Data cleaning and preprocessing using Pandas.
+- Exploratory Data Analysis (EDA).
+- Handling missing values.
+- Creating visualizations using Matplotlib and Seaborn.
+- Building interactive maps using Plotly.
+- Git and GitHub version control.
+
+## Future Enhancements
+
+- Develop an interactive Power BI dashboard.
+- Add country-wise filters and date range selection.
+- Improve the analysis with additional public health indicators.
+
 ## Author
 Vijitha Blessy V
