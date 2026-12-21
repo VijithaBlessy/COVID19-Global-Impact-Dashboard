@@ -51,33 +51,25 @@ The raw and cleaned CSV files are excluded from this GitHub repository because t
 ## Project Visualizations
 
 ### COVID-19 Cases vs Deaths
-
-
+![COVID Cases vs Deaths](visualizations/covid_cases_vs_deaths.png)
 
 ### Daily COVID-19 Cases Trend
-
-
+![Daily Cases Trend](visualizations/covid_daily_cases_trend.png)
 
 ### Daily COVID-19 Deaths Trend
-
-
+![Daily Deaths Trend](visualizations/covid_daily_deaths_trend.png)
 
 ### Monthly COVID-19 Cases Heatmap
-
-
+![Monthly Cases Heatmap](visualizations/monthly_covid_cases_heatmap.png)
 
 ### Vaccination Progress
-
-
+![Vaccination Rollout](visualizations/vaccination_rollout_trend.png)
 
 ### Top 10 Countries by Vaccination
-
-
+![Top Vaccination Countries](visualizations/top_10_vaccination_countries.png)
 
 ### Interactive Global COVID-19 Map
-
 [Open Interactive Global COVID-19 Map](visualizations/global_covid_cases_map.html)
-
 
 ## Project Structure
 ```text
