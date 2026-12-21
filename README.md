@@ -48,6 +48,36 @@ The raw and cleaned CSV files are excluded from this GitHub repository because t
 - Case fatality rate.
 - Deaths per million population.
 - Interactive global COVID-19 map.
+## Project Visualizations
+
+### COVID-19 Cases vs Deaths
+
+
+
+### Daily COVID-19 Cases Trend
+
+
+
+### Daily COVID-19 Deaths Trend
+
+
+
+### Monthly COVID-19 Cases Heatmap
+
+
+
+### Vaccination Progress
+
+
+
+### Top 10 Countries by Vaccination
+
+
+
+### Interactive Global COVID-19 Map
+
+[Open Interactive Global COVID-19 Map](visualizations/global_covid_cases_map.html)
+
 
 ## Project Structure
 ```text
