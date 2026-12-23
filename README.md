@@ -1,123 +1,180 @@
 # COVID-19 Global Impact Dashboard
 
+An interactive data analytics project exploring global COVID-19 cases, deaths, and vaccination trends across countries from 2020 to 2026.
+
+🌐 **Live Dashboard:** https://vijithablessy.github.io/COVID19-Global-Impact-Dashboard/
+
 ## Project Overview
-This project analyzes global COVID-19 data to understand the impact of the pandemic across countries and over time. It uses Python for data cleaning, analysis, and visualization.
+
+This project analyzes global COVID-19 data to understand the pandemic's impact across countries and over time. It involves data cleaning, preprocessing, exploratory data analysis (EDA), visualization, and an interactive web dashboard.
+
+Users can explore country-wise statistics, select date ranges, compare metrics, and visualize geographical trends through an interactive world map.
 
 ## Objectives
-- Analyze COVID-19 cases and deaths across countries.
-- Study daily and monthly trends.
-- Explore vaccination progress.
+
+- Analyze reported COVID-19 cases and deaths across countries.
+- Explore daily and monthly pandemic trends.
+- Study vaccination progress.
 - Compare case fatality rates and deaths per million.
-- Present findings through clear visualizations.
+- Build an interactive dashboard for data exploration.
+- Present meaningful insights through visualizations.
 
 ## Tools & Technologies
-- Python
-- Pandas
-- Matplotlib
-- Seaborn
-- Plotly
-- Jupyter Notebook
+
+- **Programming:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Visualization:** Matplotlib, Seaborn, Plotly
+- **Dashboard:** HTML, CSS, JavaScript, Plotly.js
+- **Development:** Jupyter Notebook, VS Code
+- **Version Control:** Git and GitHub
+- **Deployment:** GitHub Pages and GitHub Actions
+- **BI Tool:** Power BI
 
 ## Dataset
-Source: Our World in Data – COVID-19 dataset.
-The analysis uses selected columns for cases, deaths, vaccination, population, and dates.
 
-### Dataset Download
+**Source:** Our World in Data – COVID-19 Dataset
 
-The original COVID-19 dataset is available from Our World in Data.
+Dataset: https://github.com/owid/covid-19-data/tree/master/public/data
 
-**Dataset Source:** https://github.com/owid/covid-19-data/tree/master/public/data
+The project uses COVID-19 records containing country, date, cases, deaths, vaccination, and population information.
 
-Download the `owid-covid-data.csv` file and place it inside the `data/` folder.
+The original and cleaned datasets are excluded from the repository because of their large file sizes. An optimized monthly summary dataset is included for the live dashboard.
 
-The raw and cleaned CSV files are excluded from this GitHub repository because they exceed GitHub's standard file size limit.
+## Data Cleaning & Preprocessing
 
-### How to Run the Project
-
-1. Clone this repository.
-2. Install dependencies using `pip install -r requirements.txt`.
-3. Download the dataset and place it in the `data/` folder.
-4. Open `notebooks/COVID19_Analysis.ipynb` in Jupyter Notebook.
-5. Run the notebook cells.
-
-## Key Analysis
-- Daily COVID-19 cases and deaths trends.
-- Monthly cases and deaths comparison.
-- Country-wise cases and deaths.
-- Vaccination progress.
-- Case fatality rate.
-- Deaths per million population.
-- Interactive global COVID-19 map.
-## Project Visualizations
-
-### COVID-19 Cases vs Deaths
-![COVID Cases vs Deaths](visualizations/covid_cases_vs_deaths.png)
-
-### Daily COVID-19 Cases Trend
-![Daily Cases Trend](visualizations/covid_daily_cases_trend.png)
-
-### Daily COVID-19 Deaths Trend
-![Daily Deaths Trend](visualizations/covid_daily_deaths_trend.png)
-
-### Monthly COVID-19 Cases Heatmap
-![Monthly Cases Heatmap](visualizations/monthly_covid_cases_heatmap.png)
-
-### Vaccination Progress
-![Vaccination Rollout](visualizations/vaccination_rollout_trend.png)
-
-### Top 10 Countries by Vaccination
-![Top Vaccination Countries](visualizations/top_10_vaccination_countries.png)
-
-### Interactive Global COVID-19 Map
-[Open Interactive Global COVID-19 Map](visualizations/global_covid_cases_map.html)
-
-## Project Structure
-```text
-COVID19_Global_Impact_Dashboard/
-├── data/
-│   ├── covid_data.csv
-│   ├── covid_data_cleaned.csv
-│   └── country_covid_summary.csv
-├── notebooks/
-│   └── COVID19_Analysis.ipynb
-├── README.md
-└── visualizations/
-```
-
-## Data Cleaning
-- Selected relevant columns.
-- Converted date values to datetime.
+- Selected relevant columns for analysis.
+- Converted date values into datetime format.
 - Sorted records by country and date.
 - Handled missing values.
-- Created rolling averages and calculated indicators.
+- Forward-filled cumulative values within countries.
+- Created seven-day rolling averages.
+- Calculated case fatality rate and deaths per million.
+- Generated monthly country-wise summary data for dashboard performance.
 
-**Data note:** Missing daily case and death counts were filled with zero, while cumulative values were forward-filled within each country. Missing values may not represent actual zero counts.
+**Data assumptions:** Missing daily case and death counts were filled with zero during preprocessing. Cumulative values were forward-filled within each country. Missing reports may not represent actual zero cases or deaths.
+
+## Interactive Dashboard Features
+
+The deployed dashboard includes:
+
+- Country selection dropdown.
+- Country search functionality.
+- Start month and end month filters.
+- COVID-19 metric selection.
+- Dynamic KPI cards.
+- Monthly trend visualization.
+- Top 10 countries comparison.
+- Vaccination progress chart.
+- Cases versus deaths comparison.
+- Interactive COVID-19 world map.
+
+All dashboard visualizations respond to the selected filters.
+
+## Key Insights
+
+1. The United States recorded the highest reported cumulative COVID-19 cases in the analyzed country/entity summary.
+2. The United States also recorded the highest reported cumulative deaths in that summary.
+3. Peru recorded a particularly high reported deaths-per-million figure.
+4. Yemen recorded a particularly high reported case fatality rate.
+5. Vaccination progress and reported death trends vary across countries; these comparisons alone do not establish causation.
+
+These findings should be interpreted with reporting differences, missing data, and country/entity aggregation limitations in mind.
+
+## Project Structure
+
+```text
+COVID19-Global-Impact-Dashboard/
+│
+├── data/
+├── docs/
+│   ├── index.html
+│   ├── data/
+│   │   ├── country_covid_summary.csv
+│   │   └── covid_monthly_summary.csv
+│   └── visualizations/
+│
+├── notebooks/
+│   └── COVID19_Analysis.ipynb
+│
+├── visualizations/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
+├── COVID19_Global_Impact_Dashboard.pbix
+├── COVID19_Global_Impact_Executive_Summary.pdf
+├── prepare_dashboard_data.py
+├── requirements.txt
+└── README.md
+```
+
+## How to Run the Project
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/VijithaBlessy/COVID19-Global-Impact-Dashboard.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd COVID19-Global-Impact-Dashboard
+   ```
+
+3. Install Python dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Place the source dataset in the `data/` folder if you want to reproduce the analysis.
+
+5. Open `notebooks/COVID19_Analysis.ipynb` in Jupyter Notebook.
+
+6. To run the dashboard locally:
+
+   ```bash
+   python -m http.server 8000 --directory docs
+   ```
+
+7. Open http://localhost:8000 in your browser.
+
+## Project Deliverables
+
+- Python data analysis notebook.
+- Cleaned and summarized COVID-19 data.
+- Power BI dashboard file.
+- Interactive web dashboard.
+- Executive Summary PDF.
+- Public GitHub repository.
+- GitHub Pages deployment.
+
+## Deployment
+
+The dashboard is hosted using GitHub Pages. GitHub Actions automatically deploys the website when changes are pushed to the `main` branch.
+
+**Live Website:** https://vijithablessy.github.io/COVID19-Global-Impact-Dashboard/
 
 ## Disclaimer
-COVID-19 figures are based on reported data and may vary due to differences in reporting and data availability. Calculated indicators should be interpreted with these limitations in mind.
 
-## Conclusion
-
-This project explores the global impact of COVID-19 using Python-based data analysis and visualization techniques.
-
-It highlights country-wise cases and deaths, vaccination progress, monthly trends, and differences in reported impact across countries.
-
-The interactive visualizations make the findings easier to explore and understand.
+This project is intended for educational and analytical purposes. COVID-19 statistics are based on reported data and may differ due to variations in reporting practices, data availability, and definitions. Country/entity totals may include regional aggregates and should not be treated as unique global totals.
 
 ## Learning Outcomes
 
 - Data cleaning and preprocessing using Pandas.
-- Exploratory Data Analysis (EDA).
-- Handling missing values.
-- Creating visualizations using Matplotlib and Seaborn.
-- Building interactive maps using Plotly.
-- Git and GitHub version control.
-
-## Future Enhancements
-
-- Develop an interactive Power BI dashboard.
-- Add country-wise filters and date range selection.
-- Improve the analysis with additional public health indicators.
+- Exploratory Data Analysis.
+- Missing-value handling.
+- Statistical analysis and calculated indicators.
+- Data visualization and interactive dashboard development.
+- GitHub version control and project deployment.
 
 ## Author
-Vijitha Blessy V
+
+**Vijitha Blessy V**
+
+GitHub: https://github.com/VijithaBlessy
+
+---
+
+*Developed as part of a Data Analytics project.*
