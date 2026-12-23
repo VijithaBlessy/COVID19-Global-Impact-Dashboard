@@ -5,150 +5,365 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COVID-19 Global Impact Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
-header{background:#102747;color:white;padding:28px 6%;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#102a43;color:white;padding:28px 5%;text-align:center}
 header h1{margin:0 0 10px;font-size:30px}
-header p{color:#d5e3f5;margin:0}
-nav{background:#17385f;padding:14px;text-align:center;position:sticky;top:0}
-nav a{color:white;text-decoration:none;margin:0 14px;font-size:14px}
-.container{max-width:1200px;margin:auto;padding:25px}
-h2{color:#17385f;margin-top:35px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
-.card h3{font-size:14px;color:#65748b;margin:0 0 12px}
-.card p{font-size:25px;font-weight:bold;color:#1765a8;margin:0}
-.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.chart{background:white;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
-.chart img{width:100%;height:auto;border-radius:6px}
-.chart h3{font-size:16px;color:#17385f}
-.map-frame{width:100%;height:620px;border:0;border-radius:12px;background:white}
-.insight{background:white;border-left:5px solid #2475b9;padding:16px;margin:12px 0;border-radius:6px}
-.links a{display:inline-block;margin:8px 10px 8px 0;padding:12px 18px;background:#1765a8;color:white;text-decoration:none;border-radius:7px}
-footer{text-align:center;padding:25px;background:#102747;color:white;margin-top:40px}
-@media(max-width:600px){header h1{font-size:23px}nav a{display:inline-block;margin:6px}.container{padding:15px}.map-frame{height:450px}}
+header p{margin:0;color:#d9e6f2}
+main{max-width:1400px;margin:auto;padding:24px}
+.panel,.kpi,.chart-card{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #102a4310}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}
+label{display:block;font-weight:bold;margin-bottom:8px;color:#334e68}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:white;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:22px}
+.kpi small{color:#627d98;font-weight:bold}
+.kpi h2{font-size:25px;margin:10px 0 0;color:#102a43;overflow-wrap:anywhere}
+.section-title{margin:28px 0 14px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.chart-card{min-width:0}
+.chart-card h3{margin:0 0 8px;font-size:17px}
+.chart{height:360px;width:100%}
+.map-card{margin-top:18px}
+#mapChart{height:520px;width:100%}
+.note{font-size:13px;color:#627d98;line-height:1.6}
+.status{padding:12px;background:#e8f4ff;border-radius:8px;margin-bottom:18px;color:#174a70}
+footer{text-align:center;padding:25px;color:#627d98;font-size:13px}
+@media(max-width:750px){main{padding:14px}.charts{grid-template-columns:1fr}.chart{height:320px}#mapChart{height:380px}header h1{font-size:23px}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>COVID-19 Global Impact Dashboard</h1>
-<p>Global COVID-19 Cases, Deaths and Vaccination Analysis | 2020–2026</p>
+<p>Explore global cases, deaths and vaccination trends | 2020–2026</p>
 </header>
 
-<nav>
-<a href="#overview">Overview</a>
-<a href="#insights">Key Insights</a>
-<a href="#charts">Visualizations</a>
-<a href="#map">Global Map</a>
-<a href="#resources">Resources</a>
-</nav>
+<main>
+<div class="status" id="status">Loading COVID-19 monthly data...</div>
 
-<div class="container">
-
-<section id="overview">
-<h2>Global Overview</h2>
-<div class="cards">
-<div class="card"><h3>Countries / Entities Analyzed</h3><p>243</p></div>
-<div class="card"><h3>Top Reported Cases – USA</h3><p>103.4M</p></div>
-<div class="card"><h3>Top Reported Deaths – USA</h3><p>1.24M</p></div>
-<div class="card"><h3>Analysis Period</h3><p>2020–2026</p></div>
+<section class="panel filters">
+<div>
+<label for="countryFilter">Select Country</label>
+<select id="countryFilter">
+<option value="All">All Countries / Entities</option>
+</select>
+</div>
+<div>
+<label for="searchCountry">Search Country</label>
+<input id="searchCountry" type="text" placeholder="Type a country name">
+</div>
+<div>
+<label for="startMonth">Start Month</label>
+<input id="startMonth" type="month">
+</div>
+<div>
+<label for="endMonth">End Month</label>
+<input id="endMonth" type="month">
+</div>
+<div>
+<label for="metricFilter">Select Metric</label>
+<select id="metricFilter">
+<option value="total_cases">Total Cases</option>
+<option value="new_cases">Monthly New Cases</option>
+<option value="total_deaths">Total Deaths</option>
+<option value="new_deaths">Monthly New Deaths</option>
+<option value="people_vaccinated">People Vaccinated</option>
+<option value="people_fully_vaccinated">Fully Vaccinated</option>
+<option value="total_deaths_per_million">Deaths per Million</option>
+<option value="case_fatality_rate">Case Fatality Rate (%)</option>
+</select>
 </div>
 </section>
 
-<section id="insights">
-<h2>Key Insights</h2>
-<div class="insight">The United States recorded the highest reported cumulative COVID-19 cases in this dataset.</div>
-<div class="insight">The United States also recorded the highest reported cumulative deaths.</div>
-<div class="insight">Peru had the highest reported deaths per million among the countries analyzed.</div>
-<div class="insight">Yemen showed the highest reported case fatality rate in this dataset.</div>
-<div class="insight">Vaccination trends and death rates provide useful context, but do not alone prove a causal relationship.</div>
+<h2 class="section-title">Dashboard Overview</h2>
+<section class="kpis">
+<div class="kpi"><small>Countries / Entities</small><h2 id="kpiCountries">--</h2></div>
+<div class="kpi"><small>Total Reported Cases</small><h2 id="kpiCases">--</h2></div>
+<div class="kpi"><small>Total Reported Deaths</small><h2 id="kpiDeaths">--</h2></div>
+<div class="kpi"><small>People Vaccinated</small><h2 id="kpiVaccinated">--</h2></div>
 </section>
 
-<section id="charts">
-<h2>Data Visualizations</h2>
-<div class="chart-grid">
+<p class="note" id="snapshotNote"></p>
 
-<div class="chart">
-<h3>COVID-19 Cases vs Deaths</h3>
-<img src="visualizations/covid_cases_vs_deaths.png" alt="COVID cases versus deaths">
+<h2 class="section-title">Interactive Visualizations</h2>
+<section class="charts">
+<div class="chart-card">
+<h3>Monthly Trend</h3>
+<div id="trendChart" class="chart"></div>
 </div>
-
-<div class="chart">
-<h3>Daily Cases Trend</h3>
-<img src="visualizations/covid_daily_cases_trend.png" alt="Daily cases trend">
+<div class="chart-card">
+<h3>Top 10 Countries by Selected Metric</h3>
+<div id="topChart" class="chart"></div>
 </div>
-
-<div class="chart">
-<h3>Daily Deaths Trend</h3>
-<img src="visualizations/covid_daily_deaths_trend.png" alt="Daily deaths trend">
+<div class="chart-card">
+<h3>Vaccination Trend</h3>
+<div id="vaccinationChart" class="chart"></div>
 </div>
-
-<div class="chart">
-<h3>Monthly Cases vs Deaths</h3>
-<img src="visualizations/monthly_cases_vs_deaths.png" alt="Monthly cases and deaths">
-</div>
-
-<div class="chart">
-<h3>Monthly Deaths Trend</h3>
-<img src="visualizations/global_monthly_covid_deaths.png" alt="Monthly deaths">
-</div>
-
-<div class="chart">
-<h3>Monthly Cases Heatmap</h3>
-<img src="visualizations/monthly_covid_cases_heatmap.png" alt="Monthly cases heatmap">
-</div>
-
-<div class="chart">
-<h3>Deaths per Million – Top Countries</h3>
-<img src="visualizations/top_10_deaths_per_million.png" alt="Deaths per million">
-</div>
-
-<div class="chart">
-<h3>Case Fatality Rate – Top Countries</h3>
-<img src="visualizations/top_10_covid_case_fatality_rate.png" alt="Case fatality rate">
-</div>
-
-<div class="chart">
-<h3>Vaccination – Top Countries</h3>
-<img src="visualizations/top_10_vaccination_countries.png" alt="Top vaccination countries">
-</div>
-
-<div class="chart">
-<h3>Vaccination Rollout Trend</h3>
-<img src="visualizations/vaccination_rollout_trend.png" alt="Vaccination rollout">
-</div>
-
-<div class="chart">
-<h3>Vaccination vs Death Rate</h3>
-<img src="visualizations/vaccination_vs_death_rate.png" alt="Vaccination versus death rate">
-</div>
-
+<div class="chart-card">
+<h3>Total Cases vs Total Deaths</h3>
+<div id="scatterChart" class="chart"></div>
 </div>
 </section>
 
-<section id="map">
-<h2>Interactive Global COVID-19 Map</h2>
-<p>Explore the geographical distribution of reported COVID-19 cases.</p>
-<iframe class="map-frame" src="visualizations/global_covid_cases_map.html" title="Interactive COVID-19 map"></iframe>
-</section>
-
-<section id="resources">
-<h2>Project Resources</h2>
-<div class="links">
-<a href="../COVID19_Global_Impact_Dashboard.pbix" download>Download Power BI Dashboard</a>
-<a href="../COVID19_Global_Impact_Executive_Summary.pdf" target="_blank">Executive Summary PDF</a>
-<a href="https://github.com/VijithaBlessy/COVID19-Global-Impact-Dashboard" target="_blank">GitHub Repository</a>
-</div>
-</section>
-
+<div class="chart-card map-card">
+<h3>Interactive COVID-19 World Map</h3>
+<div id="mapChart"></div>
+<p class="note">Select a country, date range and metric above to update the map. Some territories or aggregated entities may not appear on the map.</p>
 </div>
 
-<footer>
-<p>COVID-19 Global Impact Dashboard | Data Analytics Project</p>
-<p>Created for VEDA Technology Internship</p>
-</footer>
+<h2 class="section-title">Important Data Notes</h2>
+<div class="panel">
+<p class="note">
+• The dashboard uses monthly country/entity-level data prepared from the cleaned dataset.<br>
+• Cumulative values represent the latest reported value available in each month.<br>
+• Monthly new cases and deaths are calculated by summing daily reported values.<br>
+• Missing daily reports may have been treated as zero during preprocessing.<br>
+• Country/entity totals can include regional aggregates, so adding all rows may double-count some populations and cases.<br>
+• Case fatality rate is not the same as infection fatality rate. Trends do not establish causation.
+</p>
+</div>
+</main>
 
+<footer>COVID-19 Global Impact Dashboard | Data Analytics Project</footer>
+
+<script>
+let covidData = [];
+const $ = id => document.getElementById(id);
+
+const metricNames = {
+ total_cases:"Total Cases",
+ new_cases:"Monthly New Cases",
+ total_deaths:"Total Deaths",
+ new_deaths:"Monthly New Deaths",
+ people_vaccinated:"People Vaccinated",
+ people_fully_vaccinated:"Fully Vaccinated",
+ total_deaths_per_million:"Deaths per Million",
+ case_fatality_rate:"Case Fatality Rate (%)"
+};
+
+function number(value){
+ const n = Number(value);
+ return Number.isFinite(n) ? n : 0;
+}
+
+function format(value){
+ if(!Number.isFinite(value)) return "--";
+ return new Intl.NumberFormat("en-IN",{maximumFractionDigits:2}).format(value);
+}
+
+function monthText(value){
+ return String(value).slice(0,7);
+}
+
+function sum(rows,key){
+ return rows.reduce((total,row)=>total+number(row[key]),0);
+}
+
+function latestRows(rows,endMonth){
+ const eligible = rows.filter(r=>monthText(r.month)<=endMonth);
+ const latest = eligible.reduce((max,r)=>monthText(r.month)>max?monthText(r.month):max,"");
+ if(!latest) return [];
+ return eligible.filter(r=>monthText(r.month)===latest);
+}
+
+function filteredRows(){
+ const country = $("countryFilter").value;
+ const search = $("searchCountry").value.trim().toLowerCase();
+ const start = $("startMonth").value;
+ const end = $("endMonth").value;
+
+ return covidData.filter(r=>{
+  const m = monthText(r.month);
+  const countryOK = country==="All" || r.country===country;
+  const searchOK = !search || r.country.toLowerCase().includes(search);
+  const dateOK = (!start || m>=start) && (!end || m<=end);
+  return countryOK && searchOK && dateOK;
+ });
+}
+
+function layout(title){
+ return {
+  title:{text:title,font:{size:14}},
+  paper_bgcolor:"white",
+  plot_bgcolor:"white",
+  margin:{l:65,r:25,t:55,b:65},
+  font:{family:"Arial",color:"#334e68"},
+  xaxis:{gridcolor:"#edf2f7"},
+  yaxis:{gridcolor:"#edf2f7"},
+  autosize:true
+ };
+}
+
+function updateDashboard(){
+ const rows = filteredRows();
+ const country = $("countryFilter").value;
+ const metric = $("metricFilter").value;
+ const start = $("startMonth").value;
+ const end = $("endMonth").value;
+
+ if(!rows.length){
+  $("status").textContent="No records found for the selected filters. Please change the country or date range.";
+  ["trendChart","topChart","vaccinationChart","scatterChart","mapChart"].forEach(id=>Plotly.purge(id));
+  $("kpiCountries").textContent="0";
+  $("kpiCases").textContent="0";
+  $("kpiDeaths").textContent="0";
+  $("kpiVaccinated").textContent="0";
+  $("snapshotNote").textContent="";
+  return;
+ }
+
+ $("status").textContent="Dashboard updated successfully. All visualizations reflect the selected filters.";
+
+ const endDate = end || "2026-11";
+ const snapshot = latestRows(rows,endDate);
+ const countries = [...new Set(snapshot.map(r=>r.country))];
+
+ $("kpiCountries").textContent=format(countries.length);
+ $("kpiCases").textContent=format(sum(snapshot,"total_cases"));
+ $("kpiDeaths").textContent=format(sum(snapshot,"total_deaths"));
+ $("kpiVaccinated").textContent=format(sum(snapshot,"people_vaccinated"));
+
+ const snapshotMonth = snapshot.length ? monthText(snapshot[0].month) : "--";
+ $("snapshotNote").textContent=
+  "Latest available monthly snapshot in the selected period: "+snapshotMonth+
+  ". Totals may include country and regional aggregates and should not be interpreted as unique global totals.";
+
+ // Monthly trend
+ const monthGroups = {};
+ rows.forEach(r=>{
+  const m=monthText(r.month);
+  if(!monthGroups[m]) monthGroups[m]=[];
+  monthGroups[m].push(r);
+ });
+ const months=Object.keys(monthGroups).sort();
+ const trendValues=months.map(m=>sum(monthGroups[m],metric));
+
+ Plotly.react("trendChart",[{
+  x:months,y:trendValues,type:"scatter",mode:"lines+markers",
+  line:{width:3},marker:{size:5},
+  hovertemplate:"%{x}<br>%{y:,.2f}<extra></extra>"
+ }],layout(metricNames[metric]+" Over Time"),{responsive:true});
+
+ 
+ const topGroups={};
+ snapshot.forEach(r=>{
+  if(!topGroups[r.country] || monthText(r.month)>monthText(topGroups[r.country].month)){
+   topGroups[r.country]=r;
+  }
+ });
+ const top=Object.values(topGroups)
+  .sort((a,b)=>number(b[metric])-number(a[metric]))
+  .slice(0,10).reverse();
+
+ Plotly.react("topChart",[{
+  x:top.map(r=>number(r[metric])),
+  y:top.map(r=>r.country),
+  type:"bar",orientation:"h",
+  hovertemplate:"%{y}<br>%{x:,.2f}<extra></extra>"
+ }],layout("Top 10 - "+metricNames[metric]),{responsive:true});
+
+ 
+ const vaccinationGroups={};
+ rows.forEach(r=>{
+  const m=monthText(r.month);
+  if(!vaccinationGroups[m]) vaccinationGroups[m]=[];
+  vaccinationGroups[m].push(r);
+ });
+ const vaccinationMonths=Object.keys(vaccinationGroups).sort();
+ const vaccinated=vaccinationMonths.map(m=>sum(vaccinationGroups[m],"people_vaccinated"));
+ const fullyVaccinated=vaccinationMonths.map(m=>sum(vaccinationGroups[m],"people_fully_vaccinated"));
+
+ Plotly.react("vaccinationChart",[
+  {x:vaccinationMonths,y:vaccinated,name:"People Vaccinated",type:"scatter",mode:"lines"},
+  {x:vaccinationMonths,y:fullyVaccinated,name:"Fully Vaccinated",type:"scatter",mode:"lines"}
+ ],layout("Monthly Vaccination Progress"),{responsive:true});
+
+ 
+ Plotly.react("scatterChart",[{
+  x:snapshot.map(r=>number(r.total_cases)),
+  y:snapshot.map(r=>number(r.total_deaths)),
+  text:snapshot.map(r=>r.country),
+  type:"scatter",mode:"markers",
+  marker:{size:9,opacity:0.7},
+  hovertemplate:"%{text}<br>Cases: %{x:,.0f}<br>Deaths: %{y:,.0f}<extra></extra>"
+ }],{
+  ...layout("Cases vs Deaths"),
+  xaxis:{title:"Total Cases",type:"log",gridcolor:"#edf2f7"},
+  yaxis:{title:"Total Deaths",type:"log",gridcolor:"#edf2f7"}
+ },{responsive:true});
+
+ 
+ const mapRows=snapshot.filter(r=>number(r[metric])>0);
+ Plotly.react("mapChart",[{
+  type:"choropleth",
+  locationmode:"country names",
+  locations:mapRows.map(r=>r.country),
+  z:mapRows.map(r=>number(r[metric])),
+  text:mapRows.map(r=>r.country),
+  colorscale:"YlOrRd",
+  colorbar:{title:metricNames[metric]},
+  marker:{line:{color:"white",width:0.3}},
+  hovertemplate:"%{text}<br>"+metricNames[metric]+": %{z:,.2f}<extra></extra>"
+ }],{
+  title:"Geographic Distribution - "+metricNames[metric],
+  geo:{showframe:false,showcoastlines:true,projection:{type:"natural earth"}},
+  paper_bgcolor:"white",
+  margin:{l:0,r:0,t:50,b:0}
+ },{responsive:true});
+}
+
+async function loadData(){
+ try{
+  const response=await fetch("data/covid_monthly_summary.csv");
+  if(!response.ok) throw new Error("Could not load monthly CSV. HTTP "+response.status);
+
+  const csv=await response.text();
+  const lines=csv.trim().split(/\r?\n/);
+  const headers=lines[0].split(",");
+
+  covidData=lines.slice(1).filter(Boolean).map(line=>{
+   const values=line.split(",");
+   const obj={};
+   headers.forEach((header,index)=>obj[header]=values[index]??"");
+   return obj;
+  });
+
+  covidData=covidData.filter(r=>r.country && r.month);
+
+  const countries=[...new Set(covidData.map(r=>r.country))].sort();
+  countries.forEach(country=>{
+   const option=document.createElement("option");
+   option.value=country;
+   option.textContent=country;
+   $("countryFilter").appendChild(option);
+  });
+
+  const months=covidData.map(r=>monthText(r.month)).sort();
+  $("startMonth").min=months[0];
+  $("startMonth").max=months[months.length-1];
+  $("endMonth").min=months[0];
+  $("endMonth").max=months[months.length-1];
+
+  $("startMonth").value=months[0];
+  $("endMonth").value=months[months.length-1];
+  $("countryFilter").value="All";
+
+  updateDashboard();
+ }catch(error){
+  $("status").textContent="Error: "+error.message+
+   " Please run the website using the local Python server, not by opening the HTML file directly.";
+  console.error(error);
+ }
+}
+
+["countryFilter","searchCountry","startMonth","endMonth","metricFilter"].forEach(id=>{
+ $(id).addEventListener("input",updateDashboard);
+ $(id).addEventListener("change",updateDashboard);
+});
+
+loadData();
+</script>
 </body>
 </html>
